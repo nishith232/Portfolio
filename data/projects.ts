@@ -277,3 +277,15 @@ export const projects: Project[] = [
     futureScope: [PENDING],
   },
 ];
+
+// Featured project for the homepage
+export const featuredProject: Project =
+  projects.find(
+    (project) => project.slug === "insurance-claim-processing-hub"
+  ) ?? projects[0]!;
+
+// Get a project using its slug
+export function getProject(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}
+
